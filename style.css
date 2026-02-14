@@ -1,0 +1,53 @@
+:root{
+  --bg1:#ffe6f0; --bg2:#ffd1e8; --accent:#ff467e; --accent-dark:#d42f5f; --card:#fff; --muted:#8b8b9a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Poppins,system-ui,Segoe UI,Roboto,Arial;
+  background:radial-gradient(circle at 10% 20%, #fff0f6 0%, var(--bg1) 10%, var(--bg2) 60%);
+  display:flex;align-items:center;justify-content:center;padding:32px;
+}
+.stage{width:100%;max-width:720px}
+.card{
+  background:linear-gradient(180deg,#ffffff 0%, #fff8fb 100%);
+  border-radius:20px;padding:34px;text-align:center;box-shadow:0 10px 30px rgba(209, 96, 151, 0.12);
+  position:relative;overflow:visible;
+}
+.title{font-family:'Great Vibes', cursive;font-size:64px;margin:6px 0 0;color:var(--accent-dark)}
+.subtitle{margin:6px 0 18px;color:var(--muted);font-size:20px}
+.hint{color:var(--muted);margin-top:18px}
+.buttons{display:flex;gap:18px;justify-content:center;align-items:center;position:relative;height:70px}
+.btn{padding:14px 28px;border-radius:999px;border:none;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.08);transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-yes{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white}
+.btn-no{background:#fff;color:var(--accent-dark);border:2px solid #ffe1ec}
+
+/* make btn-no positioned absolute so we can move it */
+.btn-no{position:absolute;left:60%;top:8px}
+
+/* celebration overlay */
+.celebrate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.celebrate .thankyou{font-size:48px;padding:32px 48px;border-radius:20px;background:linear-gradient(90deg,#fff 0%, #fff3f6 100%);box-shadow:0 30px 80px rgba(220,40,120,0.2);color:var(--accent-dark);font-weight:800}
+.hidden{display:none}
+
+/* heart elements */
+.heart{
+  width:24px;height:24px;position:fixed;pointer-events:none;transform-origin:center center;opacity:0.95
+}
+.heart:before,.heart:after{content:"";position:absolute;width:14px;height:22px;background:linear-gradient(180deg,#ff6b8f,#ff2f66);border-radius:14px 14px 0 0;top:0}
+.heart:before{left:6px;transform:rotate(-45deg)}
+.heart:after{left:0;transform:rotate(45deg)}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.9);opacity:1}
+  100%{transform:translateY(-420px) scale(1.3);opacity:0}
+}
+
+/* responsive tweak */
+@media (max-width:480px){
+  .title{font-size:42px}
+  .buttons{height:84px}
+  .btn{font-size:16px;padding:12px 20px}
+}
